@@ -1,98 +1,98 @@
 ---
 name: ricks-style-hindi-script
-description: Write a one-video Hindi "true story with a twist" Short in the Ricks Clips style: a little-known real story, a mocker who gets proven wrong, everyday Hindi, and a last line that hooks viewers into replaying. Use for any single-episode factual or story Short for YouTube Shorts and Reels, before film.json is written.
+description: Write a one-video Hindi "true story with a twist" Short in the Ricks Clips format (flat 2D cartoon people in 3D sets, one fast storyteller, mocker proven wrong, last line is the reveal). Covers topic choice, fact checking, a measured beat-by-beat structure with word budgets, everyday Hindi, hook and title craft, and a script checker. Use before film.json is written for any single-episode true-story or facts Short for YouTube Shorts and Reels.
 ---
 
-# Ricks-style Hindi script (one video, one true story, one twist)
+# Ricks-style Hindi script
 
-Use this when the person wants a standalone Short about a real, little-known story, told like a friend explaining it. Output is a script that then becomes `film.json` (see CLAUDE.md and the supertonic-voice / supertonic-script-writing skills for voices, `<breath>` tags and linting).
-Nobody can guarantee a video goes viral. The goal is to remove the known reasons people swipe away: slow start, no open question, no turns, a weak ending.
+Goal: a 55 to 70 second Hindi Short that a stranger watches to the last word and then replays.
+Nobody can guarantee views. What we can do is remove the known reasons people swipe: a slow start, no open question, no turns, a flat ending, stiff language.
 
-## 0. Rules
-- Study formats, never copy. Do not reuse another creator's script, title, jokes or characters. Every video gets its own cast and story.
-- The story must be **real and checkable**. Search for it first (web_search), confirm every number and claim in at least two sources, and write down the source links in `research.md`. If you cannot confirm a detail, leave it out.
-- Dramatised parts (invented officer, invented lines, composite characters) are allowed but must be labelled. Put this in the description: **"सच्ची घटना पर आधारित, नाट्य रूपांतरण"**.
-- Do not make real, named private people say things they never said. Use generic roles ("एक अफ़सर", "ट्रेनर") instead of names. At most one real name, only if it is public and essential.
-- No dates or year numbers in the narration. Use "एक रात", "कुछ साल बाद". Numbers that matter (700 kabootar, 55 km) are fine and are shown big on screen with `nums`.
-- No moral or "सीख" at the end. The last line is the reveal and the video loops.
+Read order: this file, then `references/format-research.md` (why each rule exists), `references/hindi-everyday.md` (word choices), `references/topic-bank.md` (story leads), `references/example-script.md` (a finished, annotated script). Fill `templates/script-template.md`, run `scripts/check_script.py`, then build `film.json` (section 8).
 
-## 1. Pick the topic
-A good topic passes all five tests:
-1. **Strange on first hearing**: one sentence makes people ask "wait, why?" ("पुलिस ने बंदूक के साथ कबूतर भी रख लिए").
-2. **Has a mocker and a proven-right hero**: someone does something that looks silly, people laugh, and later it is exactly what saved the day.
-3. **Verifiable**: reputable sources exist (news, government, museum, books).
-4. **Visual in a cartoon**: it works with round-head characters, 3-4 simple places and 2-3 props.
-5. **Indian or Hindi-relatable**: ghar, thana, sadak, shaadi, mausam, school, train. Untapped in Hindi compared with English channels.
-Good sources of stories: unusual government services, tribal or local knowledge that outsiders mocked, old inventions kept alive on purpose, jugaad that beat expensive technology, disasters where the "outdated" thing worked.
-Skip: celebrity gossip, politics, religion, anything that needs a villain real person, anything you cannot source.
+## 0. Rules that never bend
+1. Study the format, never copy. No reuse of another creator's script, title, jokes, characters or voice. Every video gets its own story and cast.
+2. The story is **real**. Find it with web_search, confirm every number and claim in two independent sources, list them in `research.md`. If a detail cannot be confirmed, cut it. Do not use well-known myths (for example the Brihadeeswarar "no shadow" claim).
+3. Dramatised parts (the mocker, quoted lines, small scenes) are allowed and must be labelled in the description: **"सच्ची घटना पर आधारित, नाट्य रूपांतरण"**. Never put invented words in the mouth of a named real person; use roles ("एक अफ़सर", "ट्रेनर").
+4. No dates or years in the narration, at most one real name, only if it is public and essential.
+5. No moral. The last line is the biggest reveal and nothing follows it.
+6. Everyday Hindi only (section 3). If you would not say a line to a friend over chai, rewrite it.
 
-## 2. The structure (target 55 to 70 seconds, about 160 to 200 Hindi words)
-| # | Beat | Job | Example (Police ke Kabootar) |
-|---|------|-----|------------------------------|
-| 1 | Hook, first 2 seconds | The strangest fact, reason hidden | पुलिस ने बंदूकों के साथ... दो सौ कबूतर भी रख लिए. |
-| 2 | Setup with one number | Make it concrete | थानों में सात सौ कबूतर हो गए. |
-| 3 | Detail that makes it real | One tiny object | पैर में छोटी सी कैप्सूल, अंदर पतला काग़ज़ |
-| 4 | The mocker | Someone laughs, in his own voice if possible | अब क्या चोंच से चिट्ठी लिखवाओगे? |
-| 5 | Hero stays calm | No speech. One small action | ट्रेनर ने कुछ नहीं कहा. बस, दाना डाला. |
-| 6 to 8 | Three escalations | Each one makes the old way look more useless | टेलीफ़ोन आया, रेडियो आया, ताने बढ़े |
-| 9 | "देखो..." | Explain the science or logic with something everyone knows | आँख बंद करके भी घर का रास्ता पहचान लेते हो ना? |
-| 10 | The crisis | Cut to danger. Music and sound change | बहुत बड़ा तूफ़ान आ गया |
-| 11 | Everything modern fails | Short, hard lines | खंभे गिर गए. फ़ोन बंद. रेडियो भी बंद. |
-| 12 | The mocker turns | The same person needs the thing he laughed at | उसी अफ़सर ने काँपते हाथों से लिखा, "मदद भेजो" |
-| 13 | Last line | Biggest reveal, slow, nothing after it | बाहर की दुनिया से जुड़ने का... बस एक ही रास्ता बचा था. यही कबूतर. |
+## 1. What the format is (measured)
+From the 15 newest Ricks Clips Shorts (about 167M views in total, 5 above 10M): length 56 to 78 s with a median of 64 s, roughly 200 to 280 English words, flat 2D cartoon people in lit 3D toon sets, one energetic narrator, captions of 1 to 2 words, music and sound effects ducked under the voice, a warm low sun against purple-blue shadows, a low wide camera that keeps gliding with few hard cuts.
+The story is always **someone does something that looks silly, people laugh, the ending proves them right**. Titles are a curiosity gap: "Why ...", "How a ... Did ...", "The ... That ...".
+The longest, least "true story" video of the batch (78 s, a hypothetical "what if" idea) got the fewest views (about 0.5M against 33M for the best). Keep it true, keep it at or under about 70 s.
+Hindi runs slower per idea than English, so budget **150 to 190 Hindi words** for 60 to 68 seconds.
 
-Turn rule: something new (a new fact, place, voice, sound or picture) every 6 to 8 seconds. If two beats in a row feel the same, cut one.
+## 2. Pick the story (all five must be yes)
+1. **Strange in one sentence.** It makes a stranger ask "wait, why?"
+2. **A mocker and a calm hero.** Someone laughs; the hero does not argue.
+3. **Verifiable.** News, government, museum or book sources exist.
+4. **Draws well.** Works with round-head characters, 3 or 4 places, 2 or 3 props.
+5. **Close to a Hindi viewer.** Ghar, thana, sadak, mausam, khet, train, school, shaadi.
+Good veins: unusual government services, local or tribal knowledge outsiders mocked, old things kept on purpose, jugaad that beat costly technology, disasters where the "outdated" thing worked. See `references/topic-bank.md` for leads (every lead must be re-verified).
+Avoid: politics, religion, gossip, living private people, anything that needs a real villain, anything you cannot source.
 
-## 3. Everyday Hindi (this matters as much as the structure)
-Write the way people talk at home, not the way a textbook or newsreader talks.
-- Keep English words people already say: phone, police, message, radio, tension, signal, army, mobile, school, hospital, boss. Do not force "दूरभाष" or "आरक्षी".
-- Short sentences, 6 to 14 words. One idea per line.
-- Replace heavy words:
-  | Avoid | Say |
-  |---|---|
-  | भर्ती कर लिए | रख लिए |
-  | ठहाका मारकर हँसा | ज़ोर से हँस पड़ा |
-  | भयानक तूफ़ान | बहुत बड़ा तूफ़ान |
-  | ख़ामोश | बंद, चुप |
-  | अत्यंत, परंतु, अतः, किंतु | बहुत, पर, इसलिए, लेकिन |
-  | प्रारंभ करना | शुरू करना |
-- Use real spoken glue: "तो हुआ ये कि", "अब सुनो", "देखो", "पता है क्या हुआ?", "बस", "एकदम", "सीधा", "अरे".
-- Sound like one friend telling another. Never address "दर्शकों" or say "आज हम जानेंगे".
-- Numbers and units as people say them: "पचपन किलोमीटर", "सात सौ".
-- Read each line out loud. If you would not say it to a friend over chai, rewrite it.
+## 3. Everyday Hindi (equal in weight to structure)
+- Keep English words people already say: phone, police, message, radio, signal, army, mobile, tension, boss. Never force a Sanskritised word.
+- Sentences of 6 to 14 words, one idea each.
+- Use real spoken glue sparingly: देखो, अब सुनो, पता है क्या हुआ, बस, एकदम, सीधा, अरे.
+- Never talk to "दर्शकों" and never say "आज हम जानेंगे", "क्या आप जानते हैं", "like और subscribe".
+- Numbers as people say them: सात सौ, पचपन किलोमीटर.
+- The full swap list is in `references/hindi-everyday.md`; `scripts/check_script.py` flags heavy words.
 
-## 4. Hook craft (first line decides everything)
-Write 10 first lines, then choose one that passes: (a) a picture in the first second, (b) an unanswered question, (c) a number or odd object, (d) the audience's first guess is wrong, (e) the first frame of the film matches it.
+## 4. The structure and word budget (Hindi, about 170 words, 62 s)
+| # | Beat | Time | Words | Job |
+|---|------|------|-------|-----|
+| 1 | Hook | 0 to 3 s | 9 to 14 | The odd thing someone did, reason hidden. No date, no "पहले की बात है" |
+| 2 | Setup | 3 to 12 s | 18 to 26 | Who, where, one exact number, what is at stake. Camera glides across the set |
+| 3 | Real detail | | 10 to 16 | One small object that makes it feel true |
+| 4 | Mocker | 12 to 20 s | 10 to 16 | Someone laughs, one sarcastic line in quotes, big close-up. Hero stays calm, no speech |
+| 5 | Escalation x3 | 20 to 42 s | 45 to 60 | It gets weirder three times; the mocker gets cockier each time. Viewer now waits to see who is right |
+| 6 | "देखो..." | once | 14 to 24 | Explain the trick once, through something the viewer has done (blowing on chai, a phone slipping off a table) |
+| 7 | Crisis | | 8 to 14 | Danger arrives. Music and sound change |
+| 8 | Everything modern fails | | 6 to 10 | Short hard lines |
+| 9 | Payoff on the mocker | 50 to 58 s | 12 to 18 | Shown, not explained. The mocker needs the thing he laughed at |
+| 10 | Last line | last 4 s | 10 to 16 | Biggest reveal, slow. Then 1 to 2 s of held silence. No card, no moral |
+Two shapes both work. **A:** explain the trick in the middle ("देखो...") and land the payoff last. **B (the top performer):** introduce the strange object early with "देखो...", then keep *how it works* for the final lines so the answer is the last thing heard.
+Turn rule: something new (fact, place, voice, sound, picture) every 6 to 8 seconds. If two beats in a row feel alike, cut one.
+
+## 5. Hook craft
+Write 10 first lines, then pick the one that passes all of: (a) a picture in the first second, (b) an unanswered question, (c) an odd object or number, (d) the viewer's first guess is wrong, (e) the first frame of the film shows it.
 Patterns that work in Hindi:
 - "X ने Y के साथ Z भी रख लिए" (unexpected pairing)
+- "उसने ... से कहा, अगर ये कभी गिरे, तो भाग जाना" (a rule given with no reason)
 - "जिसे सब बेकार समझते थे, उसी ने ..." (proven wrong)
-- "ये चीज़ आज भी चलती है. वजह जानकर चौंक जाओगे." (only if the reveal is real)
-Do not use: "क्या आप जानते हैं", "आज की कहानी", long greetings, "like और subscribe" in the first 10 seconds.
+Reject: greetings, "आज की कहानी", questions to the viewer, any line over 14 words.
 
-## 5. Making the audience stay and replay
-- Open loop in line 1, answered only in the last line.
-- Never give the answer early. Use "देखो..." to explain the how, not the result.
-- The mocker's voice is a separate voice (a deeper or flatter Supertonic voice) so the cut feels like a new character.
-- Use sound as a beat: music drops out right before the biggest line, a hit on the last word, a chime after it.
-- Last line slow, then 1 to 2 seconds of silence on a held shot. No card, no moral. The video loops cleanly because the first line is the question the last line answers.
-- Keep captions to 1 to 3 words at a time (the engine's caption groups do this).
+## 6. Keeping people to the last word
+- Open loop in line 1, closed only in the last line.
+- Never reveal early. "देखो..." explains the *how*, not the result.
+- The mocker gets a separate deeper or flatter voice so the cut feels like a new person.
+- Sound is a beat: music drops before the biggest line, a hit on the reveal, a soft chime after.
+- Last line slow, then silence. The video loops cleanly because the first line asks what the last line answers.
+- Titles: curiosity gap, under 100 characters, one emoji. Examples: "पुलिस ने कबूतर क्यों पाले? 🕊️", "वो घड़ा जो राजा को बचा गया" (adapt, do not copy). Cover frame: the strangest object, not a face.
 
-## 6. Turn it into film.json
-1. Voice: one narrator for the whole film (an energetic male such as M1 or a darker female such as F3). Give the mocker a separate voice via the beat's `voice` field and `speaker`.
-2. Delivery per beat: hook, story, setup, rush, reveal, whisper, hit, final. Speed between 0.95 and 1.05. Get slowness from `pause`, not low speed.
-3. Add `<breath>` before 2 or 3 confessions or reveals, and one `<sigh>` on a sad turn (the lint will remind you).
-4. Music: light/comic start, wonder in the calm middle, storm or dark in the crisis, silence just before the reveal, triumph or a single hit at the end. Optional thriller bed: `music.bed="thriller"`, `bedUntil` a beat id.
-5. SFX per beat with `sfx:[{"name":"knock","at":0.5}]`. Cinematic extras added in soundkit: `riser`, `braam`, `sting`.
-6. Props: if a story needs a new object, add it to `studio/stage/kit/props.js` (the kabootar and coop were added this way) and place it in the place's `extra` or `props`.
-7. Run: `python tools/supertonic_lint.py <film.json>`, then `python studio/make_video.py <film.json>`, look at `output/Storyboard.jpg`, fix framing, then `--steps sound`, then render in chunks of about 4 minutes with `python studio/render.py --full --budget 255` (re-run until `remaining 0`), then `--steps finish`.
+## 7. Process
+1. Pick 5 candidate stories (leads or new), search each, discard any that fail section 2. Keep the best. Write `research.md` with links and the one-line verdict of every discarded story.
+2. Write 10 hooks into `hooks.md`, pick one.
+3. Fill `templates/script-template.md` beat by beat, then say every line aloud.
+4. Run `python .claude/skills/ricks-style-hindi-script/scripts/check_script.py <script.txt or film.json>`. Fix every warning or justify it.
+5. Score yourself (section 9). Under 16 of 20 means rewrite, not polish.
+6. Build the film (section 8).
 
-## 7. Publishing pack (write it with the script)
-- Title under 100 characters, with a curiosity gap and one emoji: "पुलिस ने कबूतर क्यों पाले? 🕊️".
-- YouTube description: 2 lines, the "सच्ची घटना पर आधारित, नाट्य रूपांतरण" line, 3 to 5 hashtags.
-- Instagram: at most 5 hashtags. First comment from you: a question that invites a guess.
-- Cover frame: the most curious image (the object or the red warning card), not a face.
+## 8. Build in this repo
+- Voice: one narrator for the film (energetic male M1, or a darker female F3). Give the mocker a different voice with the beat field `voice` and `speaker`. Speeds 0.95 to 1.05; slowness comes from `pause`.
+- Add `<breath>` before 2 or 3 reveals and one `<sigh>` on a sad turn. Run `python tools/supertonic_lint.py <film.json>`.
+- Music: light or comic start, `wonder` in the calm middle, `storm` or `dark` in the crisis, `none` just before the reveal, `triumph` or a single hit at the end. Optional `music.bed="thriller"` with `bedUntil`.
+- SFX via `sfx:[{"name":"knock","at":0.5}]`; extras `riser`, `braam`, `sting`.
+- Look: warm `dusk` or `warm` places, low glide, `target` 1.4 to 1.7 s per shot, `nums` for the one big number, `insert` shots for the strange object.
+- New objects go in `studio/stage/kit/props.js` (see `pigeon` and `coop`).
+- Pipeline: `make_video.py <film.json>` (look at `output/Storyboard.jpg`), `--steps sound`, `render.py --full --budget 255` repeated until `remaining 0`, then `--steps finish`.
 
-## 8. Self-check before you hand over
-Score 0 to 2 each, aim for 16 of 18:
-1. Line 1 makes a question. 2. One number in the first 10 seconds. 3. A mocker. 4. Calm hero. 5. Three escalations that get bigger. 6. "देखो" explanation with an everyday comparison. 7. The mocker is proven wrong. 8. Last line is the biggest reveal and nothing follows. 9. Every line passes the "say it to a friend" test.
-Also confirm: sources listed, dramatised parts labelled, no dates in narration, no unsourced claim.
+## 9. Score before you hand over (0 to 2 each, aim 16 of 20)
+1. First line makes a question.  2. A number in the first 12 seconds.  3. A concrete small object.  4. A mocker with his own line.  5. A calm hero.  6. Three escalations, each bigger.  7. "देखो" with an everyday comparison.  8. The mocker is proven wrong on screen.  9. Last line is the biggest reveal, nothing after.  10. Every line passes the "say it to a friend" test.
+Also confirm: two sources per claim, dramatised parts labelled, no dates, runtime 55 to 70 s.
+
+## 10. Publishing pack
+Title, a 2 line description with the "नाट्य रूपांतरण" line and 3 to 5 hashtags, Instagram with at most 5 hashtags, and a first comment that asks viewers to guess. Post the video, wait for the first hour of replies and answer them.
