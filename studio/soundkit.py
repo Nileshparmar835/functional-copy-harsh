@@ -138,7 +138,15 @@ def gasp(t, a=.05): noise(fx, t, .3, 900, 4500, a, shape='swell')
 def door(t, dur=.75, a=.11): noise(fx, t, dur, 90, 520, a * 1.5, shape='swell'); tone(fx, t, dur, 62, a * .45, .8, .08, ((1, 1), (2, .5), (5, .15)), sweep=18); thud(t + dur - .03, a)
 def clap(t, a=.08):
     for k in (0, .011, .023): noise(fx, t + k, .09, 900, 3600, a, .001, .022)
-SFX = dict(ding=lambda t, **k: ding(t, k.get('n', 88), k.get('a', .13)), boom=lambda t, **k: boom(t, k.get('a', .2)), thud=lambda t, **k: thud(t, k.get('a', .14)), click=lambda t, **k: click(t, k.get('a', .16)),
+def riser(t, dur=1.4, a=.09):
+    noise(fx, t - dur, dur, 400, 6000, a, shape='swell'); tone(fx, t - dur, dur, 110, a * .5, dur, dur * .9, ((1, 1), (2, .4), (3, .2)), sweep=160)
+def braam(t, a=.22):
+    tone(fx, t, 2.4, 49, a, .9, .006, ((1, 1), (1.5, .55), (2, .45), (3, .2), (4.02, .12)), sweep=-4); noise(fx, t, .9, 40, 900, a * .45, .004, .3)
+def sting(t, a=.1):
+    for k, f in enumerate((1318, 1396, 1480)): tone(fx, t + k * .004, 1.1, f, a * .4, .35, .002, ((1, 1), (2.03, .3)))
+    tone(fx, t, 1.4, 55, a * 1.2, .5, .004, ((1, 1), (2, .3)))
+SFX = dict(riser=lambda t, **k: riser(t, k.get('dur', 1.4), k.get('a', .09)), braam=lambda t, **k: braam(t, k.get('a', .22)), sting=lambda t, **k: sting(t, k.get('a', .1)),
+ding=lambda t, **k: ding(t, k.get('n', 88), k.get('a', .13)), boom=lambda t, **k: boom(t, k.get('a', .2)), thud=lambda t, **k: thud(t, k.get('a', .14)), click=lambda t, **k: click(t, k.get('a', .16)),
     whoosh=lambda t, **k: whoosh(t, k.get('dur', .3), k.get('a', .11)), step=lambda t, **k: step(t, k.get('a', .09)), tick=lambda t, **k: tick(t, k.get('a', .07)), sparkle=lambda t, **k: sparkle(t, k.get('a', .04)),
     rumble=lambda t, **k: rumble(t, k.get('dur', 2.0), k.get('a', .07)), rain=lambda t, **k: rain(t, k.get('dur', 4.0), k.get('a', .03)), chime=lambda t, **k: chime(t, k.get('a', .1)), heartbeat=lambda t, **k: beat_(t, k.get('a', .12)),
     tear=lambda t, **k: tear(t, k.get('a', .17)), knock=lambda t, **k: knock(t, k.get('a', .2)), ring=lambda t, **k: ring(t, k.get('a', .07)), creak=lambda t, **k: creak(t, k.get('a', .06)), buzz=lambda t, **k: buzz(t, k.get('a', .05)),
@@ -157,6 +165,16 @@ for s in seg:
 for md, t0, t1 in merged:
     if md not in MOODS: raise SystemExit(f'unknown music mood {md}: {sorted(MOODS)}')
     MOODS[md](t0, t1)
+MCFG = film.get('music', {})
+BE = next((rb['start'] for b, rb in zip(film['beats'], beats) if b.get('id') == MCFG.get('bedUntil')), T)
+if MCFG.get('bed') == 'thriller':
+    t = 0.0
+    while t < BE - .3:
+        pad(t, min(4.2, BE - t), [nt(0, 'minor', ROOT - 36), nt(0, 'minor', ROOT - 24), nt(1, 'minor', ROOT - 24)], .03); t += 3.6
+    t = .25; i = 0
+    while t < BE - .4:
+        bass(t, nt(0, 'minor', ROOT - 24), .07 if i % 2 == 0 else .045); t += .62; i += 1
+    noise(m, 0, BE, 2500, 9000, .004, a=1.5, d=BE)
 # ---------- effects from events, sfx, auto foley, clues
 gates = []
 for e in events:
@@ -182,13 +200,13 @@ room = sosfilt(butter(2, [60, 420], btype='bandpass', fs=S, output='sos'), rng.n
 ir = rng.normal(size=int(.55 * S)) * np.exp(-np.arange(int(.55 * S)) / S / .13); ir /= np.sqrt((ir ** 2).sum())
 m = m + .23 * fftconvolve(m, ir)[:N]; fx = fx + .17 * fftconvolve(fx, ir)[:N]
 voice = uniform_filter1d(maximum_filter1d(np.abs(y), size=4200), size=3600)
-m *= 1 - .56 * np.clip(voice * 8, 0, 1); fx *= 1 - .28 * np.clip(voice * 8, 0, 1)
+m *= 1 - MCFG.get('duck', .56) * np.clip(voice * 8, 0, 1); fx *= 1 - .28 * np.clip(voice * 8, 0, 1)
 gate = np.ones(N)
 for a0, b0 in gates: gate[int(a0 * S):int(b0 * S)] = 0
 gate = uniform_filter1d(gate, int(.09 * S)); m *= gate
 fade = np.minimum(1, (N - np.arange(N)) / (S * .08)); m *= fade; fx *= fade
 v = sosfilt(butter(2, 70, btype='highpass', fs=S, output='sos'), y)
-mixd = np.tanh(1.25 * (v * 1.18 + m * .95 + fx * .9)) * .92
+mixd = np.tanh(1.25 * (v * 1.18 + m * .95 * MCFG.get('gain', 1.0) + fx * .9 * MCFG.get('fxGain', 1.0))) * .92
 for sig, name in [(m, 'score'), (fx, 'effects'), (mixd, 'premix')]: wavfile.write(out / f'{name}.wav', S, (np.clip(sig, -1, 1) * 32767).astype('<i2'))
 subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', str(out / 'premix.wav'), '-af', 'loudnorm=I=-14:TP=-1.8:LRA=7', '-ar', '48000', '-ac', '2', str(out / 'mix.tmp.wav')], check=True)
 probe = subprocess.run(['ffmpeg', '-nostats', '-i', str(out / 'mix.tmp.wav'), '-af', 'ebur128', '-f', 'null', '-'], capture_output=True, text=True).stderr
